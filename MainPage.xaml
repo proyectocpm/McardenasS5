@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="McardenasS5.MainPage">
+
+    <ScrollView>
+    
+            <VerticalStackLayout Padding="20" Spacing="10">
+
+                <Label Text="CRUD ESTUDIANTES"
+               FontSize="30"
+               HorizontalOptions="Center"/>
+
+                <Entry x:Name="txtNombres"
+               Placeholder="Nombres"/>
+
+                <Entry x:Name="txtApellidos"
+               Placeholder="Apellidos"/>
+
+                <Entry x:Name="txtCarrera"
+               Placeholder="Carrera"/>
+
+                <Entry x:Name="txtEdad"
+               Placeholder="Edad"
+               Keyboard="Numeric"/>
+
+                <Button Text="Guardar"
+                Clicked="btnGuardar_Clicked"/>
+
+                <Button Text="Eliminar"
+                BackgroundColor="Red"
+                TextColor="White"
+                Clicked="btnEliminar_Clicked"/>
+
+                <Button Text="Limpiar"
+                Clicked="btnLimpiar_Clicked"/>
+
+                <CollectionView x:Name="listaEstudiantes"
+                        SelectionMode="Single"
+                        SelectionChanged="listaEstudiantes_SelectionChanged">
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Frame Margin="5"
+                           Padding="10">
+
+                                <VerticalStackLayout>
+
+                                    <Label Text="{Binding Nombres}"
+                                   FontAttributes="Bold"/>
+
+                                    <Label Text="{Binding Apellidos}"/>
+
+                                    <Label Text="{Binding Carrera}"/>
+
+                                    <Label Text="{Binding Edad}"/>
+
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+     
+    </ScrollView>
+
+</ContentPage>
